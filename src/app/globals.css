@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ──────────────────────────────────────── */
+:root {
+  --color-obsidian:  #090909;
+  --color-graphite:  #171717;
+  --color-titanium:  #BFC2C5;
+  --color-champagne: #C9A87E;
+  --color-pearl:     #F5F2ED;
+  --color-amber:     #D8A15B;
+  --color-border:    #2A2A2A;
+
+  --ease-apex:     cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-apex-in:  cubic-bezier(0.0,  0.0, 0.2,  1);
+  --ease-apex-out: cubic-bezier(0.4,  0.0, 1.0,  1);
+  --ease-enter:    cubic-bezier(0.0,  0.0, 0.2,  1);
+  --ease-exit:     cubic-bezier(0.4,  0.0, 0.6,  1);
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+}
+
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-titanium);
+  overflow-x: hidden;
+}
+
+/* Hide default cursor when custom cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}
+
+/* ─── Selection ──────────────────────────────────────────────────── */
+::selection {
+  background-color: rgba(216, 161, 91, 0.25);
+  color: var(--color-pearl);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-titanium);
+}
+
+/* ─── Focus visible ──────────────────────────────────────────────── */
+:focus-visible {
+  outline: 1px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+/* ─── Utility: hairline border ───────────────────────────────────── */
+.border-hairline {
+  border-width: 0.5px;
+}
+
+/* ─── Utility: text balance ──────────────────────────────────────── */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ─── GSAP / Framer: hardware-accelerated elements ───────────────── */
+.will-transform {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* ─── Gradient helpers ───────────────────────────────────────────── */
+.gradient-radial {
+  background: radial-gradient(var(--tw-gradient-stops));
+}
+
+/* ─── Horizontal rule ────────────────────────────────────────────── */
+.apex-rule {
+  height: 0.5px;
+  background: var(--color-border);
+}
+
+/* ─── Ticker track (no JS fallback) ─────────────────────────────── */
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker-scroll 28s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Page transition overlay ────────────────────────────────────── */
+.page-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-obsidian);
+  z-index: 90;
+  pointer-events: none;
+}
+
+/* ─── Smooth image rendering ─────────────────────────────────────── */
+img {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* ─── Spline Suspense loader spinner ─────────────────────────────── */
+.loader {
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(191, 194, 197, 0.15);
+  border-top-color: rgba(216, 161, 91, 0.7);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
